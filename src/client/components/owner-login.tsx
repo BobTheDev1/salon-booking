@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import salon from "../../salon.json";
 import { SET_PASSWORD_MESSAGE } from "../../shared/owner-password";
+import { dayHoursText } from "../lib/opening-hours";
 
 /** The owner's sign-in page. The password lives in the OWNER_PASSWORD secret, never in the code. */
 export function OwnerLogin({ passwordSet, onSignedIn }: { passwordSet: boolean; onSignedIn: () => void }) {
@@ -36,6 +37,9 @@ export function OwnerLogin({ passwordSet, onSignedIn }: { passwordSet: boolean; 
           </div>
           <h1 className="text-lg font-semibold">{salon.name}</h1>
         </div>
+        <p className="text-sm text-muted-foreground">
+          <span className="font-medium text-foreground">Sunday</span> · {dayHoursText(salon.opening_hours.Sunday)}
+        </p>
         <p className="text-sm text-muted-foreground">Owner sign-in</p>
         {!passwordSet && (
           <p role="alert" className="rounded-md bg-amber-50 p-3 text-sm text-amber-900">

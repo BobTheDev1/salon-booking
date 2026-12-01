@@ -12,3 +12,14 @@ export function openingHoursText(hours: Record<string, string>): string {
   }
   return groups.map((g) => `${g.first === g.last ? g.first : `${g.first}–${g.last}`} ${g.hours}`).join(" · ");
 }
+
+/** Show one day's hours in AM/PM format. */
+export function dayHoursText(hours: string): string {
+  if (hours === "closed") return "Closed";
+
+  return hours.split("-").map((time) => {
+    const [hour, minute] = time.split(":");
+    const value = Number(hour);
+    return `${value % 12 || 12}${minute === "00" ? "" : `:${minute}`} ${value < 12 ? "AM" : "PM"}`;
+  }).join("–");
+}
